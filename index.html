@@ -110,6 +110,28 @@ section.alt { background: var(--surface); }
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
 }
 
+.demo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.demo-grid .speech-to-text-image img {
+  width: 50%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  margin-left: 8rem;
+  margin-bottom: 4rem; 
+}
+
+@media (max-width: 700px) {
+  .demo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ==========================================================
    4. KOPFZEILE, HERO, FUSSZEILE
    ========================================================== */
@@ -357,7 +379,14 @@ td input { width: 5rem; }
 <section id="demo" class="alt" aria-labelledby="h-demo">
  <div class="wrap">
   <h2 id="h-demo">Jetzt ausprobieren</h2>
-  <p class="notice">Dies ist eine Demo. Die Live-Aufnahme nutzt die Spracherkennung Ihres Browsers (am besten in Chrome oder Edge). Beim Datei-Upload wird in dieser Demo ein Beispieltext angezeigt, da die Server-Erkennung hier nicht angeschlossen ist.</p>
+  <div class="demo-grid">
+    <div class="demo-text">
+      <p class="notice">Dies ist eine Demo. Die Live-Aufnahme nutzt die Spracherkennung Ihres Browsers (am besten in Chrome oder Edge). Beim Datei-Upload wird in dieser Demo ein Beispieltext angezeigt, da die Server-Erkennung hier nicht angeschlossen ist.</p>
+    </div>
+    <div class="speech-to-text-image">
+      <img src="Speech-to-text.webp" alt="Es geht ein Pfeil von einem Mikrofon Icon zu einem Text Icon" width="600" height="400">
+    </div>
+  </div>
   <div class="demo">
    <div class="card">
     <h3>Audiodatei umwandeln</h3>
