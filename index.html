@@ -63,6 +63,24 @@ section.alt { background: var(--surface); }
 
 footer .hint { color: var(--deep-ink); }
 
+.quote { margin: 0; padding: 2.5rem 0; text-align: center; }
+.quote blockquote { margin: 0 auto; max-width: 36ch; }
+.quote blockquote p { margin: 0 auto; font: italic clamp(1.4rem, 3.5vw, 2rem)/1.4 Georgia, serif; }
+.quote figcaption { margin: 1rem auto 0; max-width: 60ch; color: var(--muted); font-size: .95rem; }
+
+.sample { margin: 0 0 1rem; }
+.sample audio { width: 100%; }
+
+.price-video { margin: 2rem 0 0; }
+.price-video video {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: #000;
+}
+
 /* ==========================================================
    5. KARTEN & PREISE
    ========================================================== */
@@ -181,6 +199,7 @@ td input { width: 5rem; }
   font-weight: 700;
 }
 
+
 </style>
 </head>
 <body>
@@ -223,6 +242,19 @@ td input { width: 5rem; }
  </div>
 </section>
 
+<div class="wrap">
+ <figure class="quote">
+  <blockquote lang="de">
+   <p>„Ein solches Reden ist wahrhaft lautes Denken.“</p>
+  </blockquote>
+  <figcaption>
+   Heinrich von Kleist, Über die allmähliche Verfertigung der Gedanken beim Reden
+   (<a href="https://www.projekt-gutenberg.org/kleist/gedanken/gedanken.html">Projekt Gutenberg-DE</a>),
+   gemeinfrei.
+  </figcaption>
+ </figure>
+</div>
+
 <section id="demo" class="alt" aria-labelledby="h-demo">
  <div class="wrap">
   <h2 id="h-demo">Jetzt ausprobieren</h2>
@@ -253,6 +285,20 @@ td input { width: 5rem; }
      <p class="hint" id="file-hint">Maximal 50 MB.</p>
      <p class="error" id="file-err" role="alert"></p>
     </div>
+    <figure class="sample">
+      Beispiel Audio zum herunterladen (Hinweis das Märchen enthält Gewalt)
+      <audio controls src="Die-Hand-mit-dem-Messer.mp3">Ihr Browser unterstützt keine Audiowiedergabe.</audio>
+      <figcaption class="hint">
+        "De-Die Hand mit dem Messer-wikisource.ogg" von
+        <a href="https://commons.wikimedia.org/wiki/User:Liondancer">Liondancer</a>
+        (Sprecher; Text: Brüder Grimm, KHM 8),
+        <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.de">CC BY-SA 3.0</a>,
+        via <a href="https://commons.wikimedia.org/wiki/File:De-Die_Hand_mit_dem_Messer-wikisource.ogg">Wikimedia Commons</a>,
+        nach MP3 konvertiert.
+        <a href="https://en.wikisource.org/wiki/de:Die_Hand_mit_dem_Messer_(1812)">Text (Transkript)</a> ·
+        <a href="Die-Hand-mit-dem-Messer.mp3" download>Datei herunterladen</a>
+      </figcaption>
+    </figure>
     <button class="btn" id="convert" type="button">In Text umwandeln</button>
     <div id="prog-wrap" hidden><label for="prog">Fortschritt</label><progress id="prog" max="100" value="0"></progress></div>
     <div class="out" id="file-out" tabindex="0" role="region" aria-label="Ergebnis der Dateiumwandlung">Der Text erscheint hier.</div>
@@ -264,6 +310,15 @@ td input { width: 5rem; }
      <select id="lang"><option value="de-AT">Deutsch (Österreich)</option><option value="de-DE">Deutsch (Deutschland)</option><option value="en-GB">English (UK)</option></select>
     </div>
     <button class="btn" id="rec" type="button" aria-pressed="false">Aufnahme starten</button>
+    <figure id="rec-anim" hidden>
+      <img src="Sine-ani.gif"
+          alt="Animierte Sinuskurve, die sich von links nach rechts bewegt"
+          width="400" height="140">
+      <figcaption class="hint">
+        „Sine ani.gif“ von rainrider, Public Domain,
+        via <a href="LINK-ZUR-DATEISEITE">Wikimedia</a>.
+      </figcaption>
+    </figure>
     <p class="hint" id="rec-status" role="status" aria-live="polite">Bereit.</p>
     <div class="out" id="live-out" tabindex="0" role="region" aria-label="Live-Transkript">Das Transkript erscheint hier.</div>
     <p><button class="btn alt sm" id="copy" type="button">Text kopieren</button></p>
@@ -298,6 +353,16 @@ td input { width: 5rem; }
     <button class="btn add" type="button" data-id="business" data-name="Business" data-price="29">In den Warenkorb<span class="vh">: Business</span></button>
    </article>
   </div>
+  <figure class="price-video">
+   <video id="price-video" muted loop playsinline aria-hidden="true">
+    <source src="sine-wave.mp4" type="video/mp4">
+   </video>
+   <figcaption class="hint">
+    Video von Md Mohiuddin Shaikh auf
+    <a href="https://www.vecteezy.com/video/84259251-a-glowing-blue-sine-wave-plotted-with-connected-data-points-on-black">Vecteezy</a>
+    (Free License).
+   </figcaption>
+  </figure>
  </div>
 </section>
 
@@ -330,7 +395,7 @@ td input { width: 5rem; }
 <footer>
  <div class="wrap">
   <p><strong>Tiamats Voice</strong> · Österreich</p>
-  <p><a href="barrierefreiheit.html">Barrierefreiheit</a> · <a href="credits.html">Bildnachweise</a> · <a href="#top">Impressum</a> · <a href="#top">Datenschutz</a> · <a href="#top">AGB</a></p>
+  <p><a href="barrierefreiheit.html">Barrierefreiheit</a> · <a href="credits.html">Urheberrechtshinweise</a> · <a href="#top">Impressum</a> · <a href="#top">Datenschutz</a> · <a href="#top">AGB</a></p>
   <p class="hint">Beispiel-Webshop. Bestellungen werden nicht verarbeitet.</p>
  </div>
 </footer>
@@ -400,16 +465,24 @@ btn.addEventListener('click',()=>{
   if(!SR){st.textContent='Ihr Browser unterstützt keine Spracherkennung. Bitte verwenden Sie Chrome oder Edge.';return;}
   if(on){rec.stop();return;}
   rec=new SR();rec.lang=$('#lang').value;rec.continuous=true;rec.interimResults=true;finalText='';
-  rec.onstart=()=>{on=true;btn.textContent='Aufnahme beenden';btn.setAttribute('aria-pressed','true');st.textContent='Aufnahme läuft. Bitte sprechen Sie.';lo.textContent='';};
+  rec.onstart=()=>{on=true;$('#rec-anim').hidden=false;btn.textContent='Aufnahme beenden';btn.setAttribute('aria-pressed','true');st.textContent='Aufnahme läuft. Bitte sprechen Sie.';lo.textContent='';};
   rec.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)finalText+=r[0].transcript+' ';else interim+=r[0].transcript;}lo.textContent=finalText+interim;};
   rec.onerror=e=>{st.textContent=e.error==='not-allowed'?'Zugriff auf das Mikrofon wurde verweigert. Bitte erlauben Sie ihn in den Browser-Einstellungen.':'Fehler bei der Aufnahme: '+e.error;};
-  rec.onend=()=>{on=false;btn.textContent='Aufnahme starten';btn.setAttribute('aria-pressed','false');if(!st.textContent.startsWith('Zugriff')&&!st.textContent.startsWith('Fehler'))st.textContent='Aufnahme beendet.';if(!finalText&&!lo.textContent)lo.textContent='Das Transkript erscheint hier.';};
+  rec.onend=()=>{on=false;$('#rec-anim').hidden=true;btn.textContent='Aufnahme starten';btn.setAttribute('aria-pressed','false');if(!st.textContent.startsWith('Zugriff')&&!st.textContent.startsWith('Fehler'))st.textContent='Aufnahme beendet.';if(!finalText&&!lo.textContent)lo.textContent='Das Transkript erscheint hier.';};
   try{rec.start();}catch(x){st.textContent='Aufnahme konnte nicht gestartet werden.';}
 });
 $('#copy').addEventListener('click',async()=>{
   const t=lo.textContent;if(!finalText&&!t.trim()){st.textContent='Es gibt noch keinen Text zum Kopieren.';return;}
   try{await navigator.clipboard.writeText(t);st.textContent='Text kopiert.';}catch(x){st.textContent='Kopieren nicht möglich. Bitte markieren Sie den Text manuell.';}
 });
+/* Video unter den Preisen */
+const pv=$('#price-video'),pp=$('#price-pause');
+function setVid(play){
+  if(play){pv.play().catch(()=>{});pp.textContent='Animation pausieren';}
+  else{pv.pause();pp.textContent='Animation abspielen';}
+}
+setVid(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+pp.addEventListener('click',()=>setVid(pv.paused));
 render();
 })();
 </script>
