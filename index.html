@@ -4,98 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tiamats Voice – Sprache zu Text</title>
+<link rel="stylesheet" href="style.css">
 <style>
-/* ==========================================================
-   1. FARBEN & GRUNDWERTE
-   ========================================================== */
-:root {
-  --bg:        #f2f6f7;   /* Seitenhintergrund */
-  --surface:   #ffffff;   /* Karten, Formulare */
-  --ink:       #10252b;   /* Haupttext */
-  --muted:     #44595f;   /* Hinweise */
-  --brand:     #0a5c66;   /* Buttons, Links */
-  --brand-ink: #ffffff;   /* Text auf Brand-Farbe */
-  --deep:      #0c2a33;   /* Header, Hero, Footer */
-  --deep-ink:  #eaf4f5;   /* Text auf Deep */
-  --accent:    #f0b44c;   /* Akzent (Bernstein) */
-  --line:      #b9c9cd;   /* Rahmen */
-  --err:       #a4161a;   /* Fehler */
-  --focus:     #7a3e00;   /* Fokusrahmen */
-
-  --radius: 12px;
-  --space:  1.25rem;
-
-  box-sizing: border-box;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-
-/* Dunkelmodus (System oder manuell) */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0a1a1f; --surface: #12282f; --ink: #e8f1f2; --muted: #a9bfc4;
-    --brand: #7fd3dc; --brand-ink: #05242a; --deep: #06141a;
-    --line: #34505a; --err: #ff9a9a; --focus: #ffd37a;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0a1a1f; --surface: #12282f; --ink: #e8f1f2; --muted: #a9bfc4;
-  --brand: #7fd3dc; --brand-ink: #05242a; --deep: #06141a;
-  --line: #34505a; --err: #ff9a9a; --focus: #ffd37a;
-}
-
-/* ==========================================================
-   2. BASIS
-   ========================================================== */
-*, *::before, *::after { box-sizing: border-box; }
-
-html {
-  scroll-padding-top: env(safe-area-inset-top, 0px);
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-}
-
-h1, h2, h3 {
-  font-family: "Iowan Old Style", Georgia, "Times New Roman", serif;
-  line-height: 1.2;
-  margin: 0 0 .5em;
-}
-h1 { font-size: clamp(2.1rem, 6vw, 3.6rem); }
-h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
-h3 { font-size: 1.25rem; }
-
-p { max-width: 68ch; margin: 0 0 1em; }
-
-a { color: var(--brand); text-underline-offset: .2em; }
-
-:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-/* Bewegung reduzieren */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  * { animation: none !important; transition: none !important; }
-}
-
-/* ==========================================================
-   3. LAYOUT
-   ========================================================== */
-.wrap {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 var(--space);
-}
-
-section { padding: 3.5rem 0; }
+/* Nur Startseite */
 section.alt { background: var(--surface); }
 
 .grid {
@@ -122,7 +33,7 @@ section.alt { background: var(--surface); }
   height: auto;
   display: block;
   border-radius: 8px;
-  margin-left: 8rem;
+  margin-left: 6rem;
   margin-bottom: 4rem; 
 }
 
@@ -132,45 +43,6 @@ section.alt { background: var(--surface); }
   }
 }
 
-/* ==========================================================
-   4. KOPFZEILE, HERO, FUSSZEILE
-   ========================================================== */
-header.site { background: var(--deep); color: var(--deep-ink); }
-
-header.site .wrap {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .5rem 1.5rem;
-  padding-top: .75rem;
-  padding-bottom: .75rem;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: .6rem;
-  min-height: 44px;
-  font: 700 1.4rem Georgia, serif;
-  color: var(--deep-ink);
-  text-decoration: none;
-}
-
-nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .25rem 1rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-nav a {
-  display: inline-block;
-  min-height: 44px;
-  padding: .6rem .25rem;
-  color: var(--deep-ink);
-}
 
 .hero {
   background: var(--deep);
@@ -189,8 +61,6 @@ nav a {
   color: #2c6f7a;
 }
 
-footer { background: var(--deep); color: var(--deep-ink); padding: 2.5rem 0; }
-footer a { color: var(--deep-ink); }
 footer .hint { color: var(--deep-ink); }
 
 /* ==========================================================
@@ -311,29 +181,6 @@ td input { width: 5rem; }
   font-weight: 700;
 }
 
-/* ==========================================================
-   10. HILFSKLASSEN
-   ========================================================== */
-.skip {
-  position: absolute;
-  left: 1rem;
-  top: -4rem;
-  z-index: 20;
-  padding: .75rem 1rem;
-  background: var(--accent);
-  color: #10252b;
-  font-weight: 700;
-}
-.skip:focus { top: 1rem; }
-
-.vh {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
 </style>
 </head>
 <body>
@@ -383,9 +230,19 @@ td input { width: 5rem; }
     <div class="demo-text">
       <p class="notice">Dies ist eine Demo. Die Live-Aufnahme nutzt die Spracherkennung Ihres Browsers (am besten in Chrome oder Edge). Beim Datei-Upload wird in dieser Demo ein Beispieltext angezeigt, da die Server-Erkennung hier nicht angeschlossen ist.</p>
     </div>
-    <div class="speech-to-text-image">
-      <img src="Speech-to-text.webp" alt="Es geht ein Pfeil von einem Mikrofon Icon zu einem Text Icon" width="600" height="400">
-    </div>
+    <figure class="speech-to-text-image">
+  <img src="Speech-to-text.webp"
+       alt="Es geht ein Pfeil von einem Mikrofon Icon zu einem Text Icon"
+       width="600" height="400">
+  <figcaption class="hint">
+    „Speech-to-text.svg“ von
+    <a href="https://commons.wikimedia.org/wiki/User:Andr%C3%A9_Costa_(WMSE)">André Costa</a>
+    (Breeze Icons, © 2014 KDE-Autoren),
+    <a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL 3</a>,
+    via <a href="https://commons.wikimedia.org/wiki/File:Speech-to-text.svg">Wikimedia Commons</a>,
+    nach WebP konvertiert.
+  </figcaption>
+</figure>
   </div>
   <div class="demo">
    <div class="card">
@@ -473,7 +330,7 @@ td input { width: 5rem; }
 <footer>
  <div class="wrap">
   <p><strong>Tiamats Voice</strong> · Österreich</p>
-  <p><a href="barrierefreiheit.html">Barrierefreiheit</a> · <a href="#top">Impressum</a> · <a href="#top">Datenschutz</a> · <a href="#top">AGB</a></p>
+  <p><a href="barrierefreiheit.html">Barrierefreiheit</a> · <a href="credits.html">Bildnachweise</a> · <a href="#top">Impressum</a> · <a href="#top">Datenschutz</a> · <a href="#top">AGB</a></p>
   <p class="hint">Beispiel-Webshop. Bestellungen werden nicht verarbeitet.</p>
  </div>
 </footer>
