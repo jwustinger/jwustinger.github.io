@@ -6,6 +6,7 @@
 <title>Barrierefreiheitserklärung – Tiamats Voice</title>
 <meta name="description" content="Erklärung zur Barrierefreiheit von Tiamats Voice: Stand der Umsetzung, bekannte Einschränkungen und Kontakt für Rückmeldungen.">
 <link rel="stylesheet" href="style.css">
+<script src="layout.js"></script>
 <style>
 /* Nur Barrierefreiheitserklärung */
 h1 { font-size:clamp(2.1rem,6vw,3.2rem); }
@@ -17,21 +18,7 @@ section { min-height:50vh; }
 <body>
 <a class="skip" href="#main">Zum Hauptinhalt springen</a>
 
-<header class="site">
- <div class="wrap">
-  <a class="logo" href="index.html" aria-label="Tiamats Voice – Startseite">
-   <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15" fill="none" stroke="#f0b44c" stroke-width="2"/><path d="M4 16q3-6 6 0t6 0 6 0 6 0" fill="none" stroke="#f0b44c" stroke-width="2.4" stroke-linecap="round"/></svg>
-   Tiamats Voice
-  </a>
-  <nav aria-label="Hauptnavigation">
-   <ul>
-    <li><a href="index.html#demo">Ausprobieren</a></li>
-    <li><a href="index.html#preise">Preise</a></li>
-    <li><a href="index.html#warenkorb">Warenkorb</a></li>
-   </ul>
-  </nav>
- </div>
-</header>
+<site-header></site-header>
 
 <main id="main">
  <section id="barrierefreiheitserklaerung" aria-labelledby="h-bf">
@@ -86,11 +73,6 @@ section { min-height:50vh; }
  </section>
 </main>
 
-<footer>
- <div class="wrap">
-  <p><strong>Tiamats Voice</strong> · Österreich</p>
-  <p><a href="barrierefreiheit.html" aria-current="page">Barrierefreiheit</a> · <a href="credits.html">Urheberrechtshinweise</a> · <a href="index.html#top">Impressum</a> · <a href="index.html#top">Datenschutz</a> · <a href="index.html#top">AGB</a></p>
- </div>
-</footer>
+<site-footer></site-footer>
 </body>
 </html>

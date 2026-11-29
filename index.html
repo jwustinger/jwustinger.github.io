@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tiamats Voice – Sprache zu Text</title>
 <link rel="stylesheet" href="style.css">
+<script src="layout.js"></script>
 <style>
 /* Nur Startseite */
 section.alt { background: var(--surface); }
@@ -203,23 +204,7 @@ td input { width: 5rem; }
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Zum Hauptinhalt springen</a>
-
-<header class="site">
- <div class="wrap">
-  <a class="logo" href="#top" aria-label="Tiamats Voice – Startseite">
-   <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15" fill="none" stroke="#f0b44c" stroke-width="2"/><path d="M4 16q3-6 6 0t6 0 6 0 6 0" fill="none" stroke="#f0b44c" stroke-width="2.4" stroke-linecap="round"/></svg>
-   Tiamats Voice
-  </a>
-  <nav aria-label="Hauptnavigation">
-   <ul>
-    <li><a href="#demo">Ausprobieren</a></li>
-    <li><a href="#preise">Preise</a></li>
-    <li><a href="#warenkorb">Warenkorb<span class="cartbadge" id="badge">0<span class="vh"> Artikel</span></span></a></li>
-   </ul>
-  </nav>
- </div>
-</header>
+<site-header cart></site-header>
 
 <main id="main">
 <div class="hero" id="top">
@@ -310,15 +295,6 @@ td input { width: 5rem; }
      <select id="lang"><option value="de-AT">Deutsch (Österreich)</option><option value="de-DE">Deutsch (Deutschland)</option><option value="en-GB">English (UK)</option></select>
     </div>
     <button class="btn" id="rec" type="button" aria-pressed="false">Aufnahme starten</button>
-    <figure id="rec-anim" hidden>
-      <img src="Sine-ani.gif"
-          alt="Animierte Sinuskurve, die sich von links nach rechts bewegt"
-          width="400" height="140">
-      <figcaption class="hint">
-        „Sine ani.gif“ von rainrider, Public Domain,
-        via <a href="LINK-ZUR-DATEISEITE">Wikimedia</a>.
-      </figcaption>
-    </figure>
     <p class="hint" id="rec-status" role="status" aria-live="polite">Bereit.</p>
     <div class="out" id="live-out" tabindex="0" role="region" aria-label="Live-Transkript">Das Transkript erscheint hier.</div>
     <p><button class="btn alt sm" id="copy" type="button">Text kopieren</button></p>
@@ -363,6 +339,7 @@ td input { width: 5rem; }
     (Free License).
    </figcaption>
   </figure>
+  <p><button class="btn alt sm" id="price-pause" type="button">Animation pausieren</button></p>
  </div>
 </section>
 
@@ -392,13 +369,7 @@ td input { width: 5rem; }
 
 </main>
 
-<footer>
- <div class="wrap">
-  <p><strong>Tiamats Voice</strong> · Österreich</p>
-  <p><a href="barrierefreiheit.html">Barrierefreiheit</a> · <a href="credits.html">Urheberrechtshinweise</a> · <a href="#top">Impressum</a> · <a href="#top">Datenschutz</a> · <a href="#top">AGB</a></p>
-  <p class="hint">Beispiel-Webshop. Bestellungen werden nicht verarbeitet.</p>
- </div>
-</footer>
+<site-footer></site-footer>
 
 <script>
 (function(){
@@ -457,24 +428,124 @@ $('#convert').addEventListener('click',()=>{
   let v=0;const t=setInterval(()=>{v+=10;p.value=v;if(v>=100){clearInterval(t);btn.disabled=false;out.textContent='Datei: '+f.name+'\n\n'+demoText;out.focus();}},250);
 });
 
+
 /* Live-Aufnahme */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-let rec=null,on=false,finalText='';
-const btn=$('#rec'),st=$('#rec-status'),lo=$('#live-out');
-btn.addEventListener('click',()=>{
-  if(!SR){st.textContent='Ihr Browser unterstützt keine Spracherkennung. Bitte verwenden Sie Chrome oder Edge.';return;}
-  if(on){rec.stop();return;}
-  rec=new SR();rec.lang=$('#lang').value;rec.continuous=true;rec.interimResults=true;finalText='';
-  rec.onstart=()=>{on=true;$('#rec-anim').hidden=false;btn.textContent='Aufnahme beenden';btn.setAttribute('aria-pressed','true');st.textContent='Aufnahme läuft. Bitte sprechen Sie.';lo.textContent='';};
-  rec.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)finalText+=r[0].transcript+' ';else interim+=r[0].transcript;}lo.textContent=finalText+interim;};
-  rec.onerror=e=>{st.textContent=e.error==='not-allowed'?'Zugriff auf das Mikrofon wurde verweigert. Bitte erlauben Sie ihn in den Browser-Einstellungen.':'Fehler bei der Aufnahme: '+e.error;};
-  rec.onend=()=>{on=false;$('#rec-anim').hidden=true;btn.textContent='Aufnahme starten';btn.setAttribute('aria-pressed','false');if(!st.textContent.startsWith('Zugriff')&&!st.textContent.startsWith('Fehler'))st.textContent='Aufnahme beendet.';if(!finalText&&!lo.textContent)lo.textContent='Das Transkript erscheint hier.';};
-  try{rec.start();}catch(x){st.textContent='Aufnahme konnte nicht gestartet werden.';}
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+let rec = null;
+let on = false;
+let finalText = '';
+
+const btn = $('#rec');
+const st = $('#rec-status');
+const lo = $('#live-out');
+
+btn.textContent = 'Aufnahme starten';
+btn.disabled = false;
+btn.setAttribute('aria-pressed', 'false');
+st.textContent = 'Bereit.';
+
+btn.addEventListener('click', () => {
+
+  if (!SR) {
+    st.textContent = 'Ihr Browser unterstützt keine Spracherkennung. Bitte verwenden Sie Chrome oder Edge.';
+    return;
+  }
+
+  /* Aufnahme beenden */
+  if (on && rec) {
+    const aktuelleAufnahme = rec;
+
+    on = false;
+    btn.textContent = 'Aufnahme starten';
+    btn.disabled = false;
+    btn.setAttribute('aria-pressed', 'false');
+    st.textContent = 'Bereit.';
+
+    try {
+      aktuelleAufnahme.abort();
+    } catch (e) {
+      console.error('Aufnahme konnte nicht beendet werden:', e);
+    }
+
+    return;
+  }
+
+  /* Aufnahme starten */
+  rec = new SR();
+  rec.lang = $('#lang').value;
+  rec.continuous = true;
+  rec.interimResults = true;
+  finalText = '';
+
+  st.textContent = 'Aufnahme wird gestartet ...';
+  btn.disabled = true;
+
+  rec.onstart = () => {
+    on = true;
+
+    btn.textContent = 'Aufnahme beenden';
+    btn.disabled = false;
+    btn.setAttribute('aria-pressed', 'true');
+    st.textContent = 'Aufnahme läuft.';
+
+    lo.textContent = '';
+  };
+
+  rec.onresult = e => {
+    let interim = '';
+
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const r = e.results[i];
+
+      if (r.isFinal) {
+        finalText += r[0].transcript + ' ';
+      } else {
+        interim += r[0].transcript;
+      }
+    }
+
+    lo.textContent = finalText + interim;
+  };
+
+  rec.onerror = e => {
+    on = false;
+
+    btn.textContent = 'Aufnahme starten';
+    btn.disabled = false;
+    btn.setAttribute('aria-pressed', 'false');
+
+    st.textContent = 'Fehler bei der Aufnahme: ' + e.error;
+    console.error('Spracherkennungsfehler:', e.error);
+  };
+
+  rec.onend = () => {
+    on = false;
+
+    btn.textContent = 'Aufnahme starten';
+    btn.disabled = false;
+    btn.setAttribute('aria-pressed', 'false');
+
+    st.textContent = 'Bereit.';
+
+    if (!lo.textContent.trim()) {
+      lo.textContent = 'Das Transkript erscheint hier.';
+    }
+  };
+
+  try {
+    rec.start();
+  } catch (e) {
+    on = false;
+    btn.textContent = 'Aufnahme starten';
+    btn.disabled = false;
+    btn.setAttribute('aria-pressed', 'false');
+    st.textContent = 'Aufnahme konnte nicht gestartet werden.';
+    console.error(e);
+  }
 });
-$('#copy').addEventListener('click',async()=>{
-  const t=lo.textContent;if(!finalText&&!t.trim()){st.textContent='Es gibt noch keinen Text zum Kopieren.';return;}
-  try{await navigator.clipboard.writeText(t);st.textContent='Text kopiert.';}catch(x){st.textContent='Kopieren nicht möglich. Bitte markieren Sie den Text manuell.';}
-});
+
+
 /* Video unter den Preisen */
 const pv=$('#price-video'),pp=$('#price-pause');
 function setVid(play){

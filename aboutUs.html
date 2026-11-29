@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About us – Tiamats Voice</title>
+<meta name="description" content="">
+<link rel="stylesheet" href="style.css">
+<style>
+/* Nur About us */
+h1 { font-size:clamp(2.1rem,6vw,3.2rem); }
+h2 { font-size:clamp(1.4rem,3.5vw,1.8rem); margin-top:2.25rem; }
+li { max-width:68ch; margin-bottom:.4rem; }
+section { min-height:50vh; }
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Hauptinhalt springen</a>
+
+<header class="site">
+ <div class="wrap">
+  <a class="logo" href="index.html" aria-label="Tiamats Voice – Startseite">
+   <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15" fill="none" stroke="#f0b44c" stroke-width="2"/><path d="M4 16q3-6 6 0t6 0 6 0 6 0" fill="none" stroke="#f0b44c" stroke-width="2.4" stroke-linecap="round"/></svg>
+   Tiamats Voice
+  </a>
+  <img class="bildmarke" src="Tiamats_Voice_Bildmarke.svg" alt="" width="84" height="40">
+  <nav aria-label="Hauptnavigation">
+   <ul>
+    <li><a href="index.html#demo">Ausprobieren</a></li>
+    <li><a href="index.html#preise">Preise</a></li>
+    <li><a href="index.html#warenkorb">Warenkorb</a></li>
+    <li><button id="marke-abspielen" type="button">Marke abspielen</button></li>
+   </ul>
+  </nav>
+ </div>
+</header>
+
+<main id="main">
+ <section id="aboutus" aria-labelledby="h-about">
+  <div class="wrap">
+   <h1 id="h-about">About us</h1>
+   <p>Wortmarke: TIAMATS VOICE</p>
+   <p>Bildmarke: Tiamats_Voice_Bildmarke</p>
+   <p>Bewegungsmarke: Tiamats_Voice_Bewegungsmarke</p>
+   <p>Klangmarke: Tiamats_Voice_Klangmarke</p>
+   <p></p>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <p><strong>Tiamats Voice</strong> · Österreich</p>
+  <p><a href="barrierefreiheit.html">Barrierefreiheit</a> · <a href="credits.html">Urheberrechtshinweise</a> · <a href="aboutUs.html">About us</a> · <a href="#top">Impressum</a> · <a href="#top">Datenschutz</a> · <a href="#top">AGB</a></p>
+ </div>
+</footer>
+
+<script>
+(function(){
+  const img = document.querySelector('.bildmarke');
+  const btn = document.getElementById('marke-abspielen');
+  const snd = new Audio('Tiamats_Voice_Klangmarke.wav');
+  btn.addEventListener('click', () => {
+    snd.currentTime = 0;
+    img.src = 'Tiamats_Voice_Bewegungsmarke.svg?t=' + Date.now();
+    snd.play().catch(() => {});
+  });
+})();
+</script>
+</body>
+</html>

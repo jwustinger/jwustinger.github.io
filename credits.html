@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Urheberrechtshinweise – Tiamats Voice</title>
 <link rel="stylesheet" href="style.css">
+<script src="layout.js"></script>
 <style>
 /* Nur Urheberrechtshinweise */
 .scroll { overflow-x: auto; }
@@ -16,17 +17,7 @@ thead th { background: var(--deep); color: var(--deep-ink); }
 <body>
 <a class="skip" href="#main">Zum Hauptinhalt springen</a>
 
-<header class="site">
- <div class="wrap">
-  <a class="logo" href="index.html" aria-label="Tiamats Voice – Startseite">
-   <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15" fill="none" stroke="#f0b44c" stroke-width="2"/><path d="M4 16q3-6 6 0t6 0 6 0 6 0" fill="none" stroke="#f0b44c" stroke-width="2.4" stroke-linecap="round"/></svg>
-   Tiamats Voice
-  </a>
-  <nav aria-label="Hauptnavigation">
-   <a href="index.html">← Zurück zur Startseite</a>
-  </nav>
- </div>
-</header>
+<site-header></site-header>
 
 <main id="main">
  <section aria-labelledby="h-credits">
@@ -90,10 +81,6 @@ thead th { background: var(--deep); color: var(--deep-ink); }
  </section>
 </main>
 
-<footer>
- <div class="wrap">
-  <p><a href="barrierefreiheit.html">Barrierefreiheit</a> · <a href="credits.html">Urheberrechtshinweise</a> · <a href="index.html#top">Impressum</a> · <a href="index.html#top">Datenschutz</a> · <a href="index.html#top">AGB</a></p>
- </div>
-</footer>
+<site-footer></site-footer>
 </body>
 </html>
