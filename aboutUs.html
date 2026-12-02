@@ -6,67 +6,125 @@
 <title>About us – Tiamats Voice</title>
 <meta name="description" content="">
 <link rel="stylesheet" href="style.css">
+<script src="layout.js" defer></script>
+
 <style>
-/* Nur About us */
 h1 { font-size:clamp(2.1rem,6vw,3.2rem); }
 h2 { font-size:clamp(1.4rem,3.5vw,1.8rem); margin-top:2.25rem; }
 li { max-width:68ch; margin-bottom:.4rem; }
 section { min-height:50vh; }
-
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--surface); }
+th, td { padding: .7rem .5rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { background: var(--deep); color: var(--deep-ink); }
 </style>
 </head>
-<body>
-<a class="skip" href="#main">Zum Hauptinhalt springen</a>
 
-<header class="site">
- <div class="wrap">
-  <a class="logo" href="index.html" aria-label="Tiamats Voice – Startseite">
-   <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15" fill="none" stroke="#f0b44c" stroke-width="2"/><path d="M4 16q3-6 6 0t6 0 6 0 6 0" fill="none" stroke="#f0b44c" stroke-width="2.4" stroke-linecap="round"/></svg>
-   Tiamats Voice
-  </a>
-  <img class="bildmarke" src="Tiamats_Voice_Bildmarke.svg" alt="" width="84" height="40">
-  <nav aria-label="Hauptnavigation">
-   <ul>
-    <li><a href="index.html#demo">Ausprobieren</a></li>
-    <li><a href="index.html#preise">Preise</a></li>
-    <li><a href="index.html#warenkorb">Warenkorb</a></li>
-    <li><button id="marke-abspielen" type="button">Marke abspielen</button></li>
-   </ul>
-  </nav>
- </div>
-</header>
+<body>
+
+<site-header></site-header>
 
 <main id="main">
  <section id="aboutus" aria-labelledby="h-about">
   <div class="wrap">
-   <h1 id="h-about">About us</h1>
-   <p>Wortmarke: TIAMATS VOICE</p>
-   <p>Bildmarke: Tiamats_Voice_Bildmarke</p>
-   <p>Bewegungsmarke: Tiamats_Voice_Bewegungsmarke</p>
-   <p>Klangmarke: Tiamats_Voice_Klangmarke</p>
-   <p></p>
-  </div>
+  <h1 id="h-aboutus">About us</h1>
+  <p>Bei den nachfolgenden Marken ist der Bezug zum Meer bildlich gemeint und eine bewusste
+  Übertreibung, da die Software keine Stimmen unter Wasser aufnehmen kann.</p>
+  <div class="scroll">
+    <table>
+      <caption class="vh">Erklärung der verwendeten Marken</caption>
+      <colgroup>
+      <col style="width:17%">
+      <col style="width:11%">
+      <col style="width:42%">
+      <col style="width:30%">
+      </colgroup>
+      <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Typ</th>
+        <th scope="col">Bedeutung</th>
+        <th scope="col">Darstellung</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+        <th scope="row">TIAMATS VOICE</th>
+        <td>Wortmarke</td>
+        <td>„Tiamat“ steht für die babylonische Urgöttin des Meeres, „Voice“ steht für Stimme.
+         Der Name ist als die Stimme der Urgöttin des Meeres zu verstehen: Mit der angebotenen
+         Software können Stimmen auch in schwierigen akustischen Umgebungen aufgenommen und
+         verstanden werden.
+        </td>
+        <td class="darstellung"><span class="wortmarke">TIAMATS VOICE</span></td>
+      </tr>
+      <tr>
+        <th scope="row">Tiamats_Voice_Bildmarke</th>
+        <td>Bildmarke</td>
+        <td>Die Marke zeigt die Urgöttin des Meeres als Person mit langen Haaren, die unter der
+         Wasseroberfläche schwimmt. Die Oberfläche ist als Wellenband über ihr dargestellt und
+         steht zugleich für Meereswellen und Schallwellen. Die verwendete Farbe ist einheitlich
+         Gelb-Gold, und die Darstellung besteht aus geraden Kanten ohne Rundungen.
+        </td>
+        <td class="darstellung">
+        <img src="Tiamats_Voice_Bildmarke.svg" width="260" height="124"
+              alt="Bildmarke: goldene, kantig gestaltete Göttin schwimmt unter einem Wellenband">
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Tiamats_Voice_Bewegungsmarke</th>
+        <td>Bewegungsmarke</td>
+        <td>Die Marke inszeniert eine schwimmende Bewegung der Person aus der Bildmarke
+         Tiamats_Voice_Bildmarke. Die Urgöttin des Meeres schwimmt von links ins Bild, schlägt mit
+         den Beinen und bewegt Arme und Haar, während das Wellenband über ihr durchläuft.
+         Nach ungefähr 3,6 Sekunden kommt die Bewegung zur Ruhe und zeigt die stehende Bildmarke.
+         Die Bewegung ist als Fließen der Stimme und der Schallwellen zu verstehen.
+        </td>
+        <td class="darstellung">
+          <button type="button" id="bewegung-neu">Bewegung abspielen</button>
+          <img id="bewegung-tabelle" hidden width="260" height="124"
+              alt="Bewegungsmarke: die Göttin schwimmt unter dem Wellenband von links ins Bild">
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Tiamats_Voice_Klangmarke</th>
+        <td>Klangmarke</td>
+        <td>Die Marke beginnt mit dem Eintauchen einer Person ins Wasser (0 bis ungefähr 1,5 s),
+         dargestellt als ein kurzer, heller Platscher, der in ein dunkles Wasserrauschen
+         übergeht, das sanft abklingt. Dazu kommt ein Blubbern (ungefähr 0,3 bis 3,3 s) aus
+         einzelnen aufsteigenden Blasen, die nach und nach seltener und leiser werden. Die
+         gesamte Marke dauert 3,6 Sekunden. Wird sie gleichzeitig mit der Bewegungsmarke
+         Tiamats_Voice_Bewegungsmarke abgespielt, entsteht ein Zusammenspiel zwischen Bewegung
+         und Klang.
+        </td>
+        <td class="darstellung">
+        <audio controls preload="none" src="Tiamats_Voice_Klangmarke.wav"
+                aria-label="Klangmarke Tiamats Voice anhören"></audio>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+    </div>
+   <p style="margin-top:1rem">Die angegebenen Marken befinden sich in den Nizza-Klassen 9 (z.B. herunterladbare Software
+    und Apps zur Spracherkennung) und 42 (z.B. Software als Dienstleistung und Softwareentwicklung).
+   </p>
+   </div>
  </section>
 </main>
 
-<footer>
- <div class="wrap">
-  <p><strong>Tiamats Voice</strong> · Österreich</p>
-  <p><a href="barrierefreiheit.html">Barrierefreiheit</a> · <a href="credits.html">Urheberrechtshinweise</a> · <a href="aboutUs.html">About us</a> · <a href="#top">Impressum</a> · <a href="#top">Datenschutz</a> · <a href="#top">AGB</a></p>
- </div>
-</footer>
+<site-footer></site-footer>
 
 <script>
-(function(){
-  const img = document.querySelector('.bildmarke');
-  const btn = document.getElementById('marke-abspielen');
-  const snd = new Audio('Tiamats_Voice_Klangmarke.wav');
-  btn.addEventListener('click', () => {
-    snd.currentTime = 0;
+document.addEventListener('DOMContentLoaded', () => {
+  const button = document.getElementById('bewegung-neu');
+  const img = document.getElementById('bewegung-tabelle');
+
+  button.addEventListener('click', () => {
     img.src = 'Tiamats_Voice_Bewegungsmarke.svg?t=' + Date.now();
-    snd.play().catch(() => {});
+    img.hidden = false;
   });
-})();
+});
 </script>
+
 </body>
 </html>
