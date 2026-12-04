@@ -50,7 +50,7 @@
 <footer>
  <div class="wrap">
   <p><strong>Tiamats Voice</strong> · Österreich</p>
-  <p> <a href="aboutUs.html">Über uns</a> · <a href="licence.html">Lizenz</a> · <a href="index.html#top">Datenschutz</a> · <a href="barrierefreiheit.html">Barrierefreiheit</a> · <a href="index.html#top">Impressum</a> · <a href="credits.html">Urheberrechtshinweise</a> · <a href="index.html#top">AGB</a></p>
+  <p> <a href="aboutUs.html">Über uns</a> · <a href="licence.html">Lizenz</a> · <a href="privacyPolicy.html">Datenschutzerklärung</a> · <a href="barrierefreiheit.html">Barrierefreiheit</a> · <a href="index.html#top">Impressum</a> · <a href="credits.html">Urheberrechtshinweise</a> · <a href="contact.html">Kontakt</a></p>
   <p class="hint">Beispiel-Webshop. Bestellungen werden nicht verarbeitet.</p>
  </div>
 </footer>`;

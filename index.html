@@ -412,8 +412,10 @@ $('#order').addEventListener('submit',e=>{
   set(m,'#e-mail',/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.value)?'':'Bitte geben Sie eine gültige E-Mail-Adresse ein, z. B. name@beispiel.at.');
   set(a,'#e-agb',a.checked?'':'Bitte akzeptieren Sie die AGB, um fortzufahren.');
   if(first){first.focus();return;}
+  const mail=m.value.trim();
   cart.length=0;render();e.target.reset();
-  const s=$('#cart-status');s.textContent='Danke! Ihre Bestellung (Demo) wurde aufgenommen. Eine Bestätigung geht an '+m.value+'.';
+  const s=$('#cart-status');
+  s.textContent='Danke! Ihre Bestellung (Demo) wurde aufgenommen. Eine Bestätigung geht an '+mail+'.';
 });
 
 /* Datei-Demo */
