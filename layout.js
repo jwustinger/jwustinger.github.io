@@ -76,24 +76,24 @@
   <fieldset class="consent-options" id="consent-settings" hidden>
    <legend>Einstellungen</legend>
    <label class="consent-option">
-    Notwendig
-    <small>Erforderlich für den Betrieb der Seite, zum Beispiel Warenkorb und Ihre Cookie-Auswahl (nicht abwählbar).</small>
     <input type="checkbox" id="consent-c-necessary" checked disabled>
+    Notwendig
+    <small>Erforderlich für den Betrieb der Seite, zum Beispiel Warenkorb und Ihre Cookie-Auswahl. Kann nicht abgewählt werden.</small>
    </label>
    <label class="consent-option">
+    <input type="checkbox" id="consent-c-preferences">
     Komfort
     <small>Merkt sich Einstellungen wie Ihre Auswahl in der Demo.</small>
-    <input type="checkbox" id="consent-c-preferences">
    </label>
    <label class="consent-option">
-    Analyse
-    <small>Hilft uns zu verstehen, wie die Seite genutzt wird.</small>
     <input type="checkbox" id="consent-c-analytics">
+    Analyse
+    <small>Hilft uns zu verstehen, wie die Seite genutzt wird (Seitenaufrufe, Klicks, Verweildauer).</small>
    </label>
    <label class="consent-option">
-    Marketing
-    <small>Wird für personalisierte Inhalte und Werbung genutzt.</small>
     <input type="checkbox" id="consent-c-marketing">
+    Marketing
+    <small>Wird für personalisierte Inhalte und Werbung genutzt (in dieser Demo ohne Funktion).</small>
    </label>
   </fieldset>
 
@@ -208,7 +208,7 @@
         applyConsent(c);
         box.hidden = true;
         showSettings(false);
-        opener.focus();
+        opener.focus({ preventScroll: true });   // Fokus zurückgeben, ohne zum Footer zu scrollen
       };
 
       const saved = read();
