@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kontakt – Tiamats Voice</title>
+<meta name="description" content="">
+<link rel="stylesheet" href="style.css">
+<script src="layout.js"></script>
+<style>
+/* Nur Kontakt */
+h1 { font-size:clamp(2.1rem,6vw,3.2rem); }
+h2 { font-size:clamp(1.4rem,3.5vw,1.8rem); margin-top:2.25rem; }
+li { max-width:68ch; margin-bottom:.4rem; }
+section { min-height:50vh; }
+#contact { max-width:520px; margin-top:2rem; }
+textarea { resize:vertical; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Hauptinhalt springen</a>
+
+<site-header></site-header>
+
+<main id="main">
+ <section id="kontakt" aria-labelledby="h-kontakt">
+  <div class="wrap">
+   <h1 id="h-kontakt">Kontakt</h1>
+   <p>Diese Seite beinhaltet ein Kontaktformular sowie die Kontaktdaten der Ansprechperson.</p>
+
+   <h2 id="h-formular">Kontaktformular</h2>
+   <form id="contact" novalidate aria-labelledby="h-formular">
+    <div class="field"><label for="c-name">Vor- und Nachname</label><input id="c-name" name="name" autocomplete="name" required aria-describedby="e-cname"><p class="error" id="e-cname"></p></div>
+    <div class="field"><label for="c-mail">E-Mail-Adresse</label><input id="c-mail" name="email" type="email" autocomplete="email" required aria-describedby="e-cmail"><p class="error" id="e-cmail"></p></div>
+    <div class="field"><label for="c-subject">Betreff</label><input id="c-subject" name="subject" maxlength="120" required aria-describedby="e-csubject"><p class="error" id="e-csubject"></p></div>
+    <div class="field"><label for="c-msg">Nachricht</label><textarea id="c-msg" name="message" rows="12" maxlength="1500" placeholder="Nachricht" required aria-describedby="h-cmsg e-cmsg"></textarea><p class="hint" id="h-cmsg">Maximal 1500 Zeichen.</p><p class="error" id="e-cmsg"></p></div>
+    <div class="field"><div class="check"><input type="checkbox" id="c-dsgvo" aria-describedby="e-cdsgvo"><label for="c-dsgvo">Ich habe die <a href="privacyPolicy.html">Datenschutzerklärung</a> gelesen.</label></div><p class="error" id="e-cdsgvo"></p></div>
+    <button class="btn" type="submit">Nachricht senden</button>
+    <p class="hint" id="c-status" role="status" aria-live="polite"></p>
+   </form>
+
+   <h2 id="h-person">Ansprechperson</h2>
+   <p>Sie können uns auch direkt kontaktieren:</p>
+   <address>
+    Person: Max Mustermann<br>
+    Adresse: Musterstraße 1, 1200 Wien<br>
+    E-Mail: <a href="mailto:max.mustermann@example.com">max.mustermann@example.com</a><br>
+    Telefon: <a href="tel:+431234567890">+43 123 4567890</a>
+   </address>
+  </div>
+ </section>
+</main>
+
+<site-footer></site-footer>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+$('#contact').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('#c-name'),em=$('#c-mail'),s=$('#c-subject'),m=$('#c-msg'),d=$('#c-dsgvo');let first=null;
+  const set=(el,err,msg)=>{$(err).textContent=msg;el.setAttribute('aria-invalid',msg?'true':'false');if(msg&&!first)first=el;};
+  set(n,'#e-cname',n.value.trim()?'':'Bitte geben Sie Ihren Namen ein.');
+  set(em,'#e-cmail',/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())?'':'Bitte geben Sie eine gültige E-Mail-Adresse ein, z. B. name@beispiel.at.');
+  set(s,'#e-csubject',s.value.trim()?'':'Bitte geben Sie einen Betreff ein.');
+  set(m,'#e-cmsg',m.value.trim()?'':'Bitte schreiben Sie eine Nachricht.');
+  set(d,'#e-cdsgvo',d.checked?'':'Bitte bestätigen Sie, dass Sie die Datenschutzerklärung gelesen haben.');
+  $('#c-status').textContent='';
+  if(first){first.focus();return;}
+  e.target.reset();
+  $('#c-status').textContent='Danke! Ihre Nachricht (Demo) wurde aufgenommen. Es wurde nichts gesendet.';
+});
+})();
+</script>
+</body>
+</html>

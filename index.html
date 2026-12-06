@@ -111,53 +111,7 @@ footer .hint { color: var(--deep-ink); }
   font-size: .9rem;
 }
 
-/* ==========================================================
-   6. BUTTONS
-   ========================================================== */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .5rem;
-  min-width: 48px;
-  min-height: 48px;
-  padding: .6rem 1.25rem;
-  border: 2px solid var(--brand);
-  border-radius: 8px;
-  background: var(--brand);
-  color: var(--brand-ink);
-  font: 600 1rem inherit;
-  text-decoration: none;
-  cursor: pointer;
-}
-.btn:hover { filter: brightness(1.12); }
-.btn.alt { background: transparent; color: var(--brand); }
-.btn.sm { min-height: 44px; padding: .4rem .9rem; }
-.btn[disabled] { opacity: .6; cursor: not-allowed; }
 
-/* ==========================================================
-   7. FORMULARE
-   ========================================================== */
-label, legend { display: block; margin-bottom: .3rem; font-weight: 600; }
-
-input, select, textarea {
-  width: 100%;
-  min-height: 48px;
-  padding: .6rem .8rem;
-  border: 2px solid var(--muted);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--ink);
-  font: inherit;
-}
-
-.field { margin-bottom: 1rem; }
-.hint  { margin: .25rem 0 0; color: var(--muted); font-size: .95rem; }
-.error { margin: .25rem 0 0; color: var(--err); font-weight: 600; }
-
-.check { display: flex; align-items: flex-start; gap: .6rem; }
-.check input { width: 24px; min-height: 24px; margin-top: .25rem; flex: none; }
-.check label { margin: 0; font-weight: 400; }
 
 #order { max-width: 520px; margin-top: 2rem; }
 
@@ -359,6 +313,7 @@ td input { width: 5rem; }
     <h3 id="h-order">Ihre Daten</h3>
     <div class="field"><label for="o-name">Vor- und Nachname</label><input id="o-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="error" id="e-name"></p></div>
     <div class="field"><label for="o-mail">E-Mail-Adresse</label><input id="o-mail" name="email" type="email" autocomplete="email" required aria-describedby="e-mail"><p class="error" id="e-mail"></p></div>
+    <div class="field"><label for="o-pw">Passwort</label><input id="o-pw" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="h-pw e-pw"><p class="hint" id="h-pw">Mindestens 8 Zeichen.</p><p class="error" id="e-pw"></p></div>
     <div class="field"><label for="o-firma">Firma (nur für Business)</label><input id="o-firma" name="org" autocomplete="organization"></div>
     <div class="field"><div class="check"><input type="checkbox" id="o-agb" aria-describedby="e-agb"><label for="o-agb">Ich akzeptiere die AGB und die Datenschutzerklärung.</label></div><p class="error" id="e-agb"></p></div>
     <button class="btn" type="submit">Zahlungspflichtig bestellen</button>
@@ -406,10 +361,11 @@ document.querySelectorAll('.add').forEach(b=>b.addEventListener('click',()=>{
 }));
 $('#order').addEventListener('submit',e=>{
   e.preventDefault();
-  const n=$('#o-name'),m=$('#o-mail'),a=$('#o-agb');let first=null;
+  const n=$('#o-name'),m=$('#o-mail'),pw=$('#o-pw'),a=$('#o-agb');let first=null;
   const set=(el,err,msg)=>{$(err).textContent=msg;el.setAttribute('aria-invalid',msg?'true':'false');if(msg&&!first)first=el;};
   set(n,'#e-name',n.value.trim()?'':'Bitte geben Sie Ihren Namen ein.');
   set(m,'#e-mail',/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.value)?'':'Bitte geben Sie eine gültige E-Mail-Adresse ein, z. B. name@beispiel.at.');
+  set(pw,'#e-pw',pw.value.length>=8?'':'Bitte wählen Sie ein Passwort mit mindestens 8 Zeichen.');
   set(a,'#e-agb',a.checked?'':'Bitte akzeptieren Sie die AGB, um fortzufahren.');
   if(first){first.focus();return;}
   const mail=m.value.trim();
